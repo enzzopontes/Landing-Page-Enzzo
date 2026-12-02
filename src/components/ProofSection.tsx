@@ -1,39 +1,25 @@
-import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { PROOFS } from "@/lib/site";
 
 const ProofSection = () => {
-  const proofs = [
-    { label: "Projetos entregues", value: "1+" },
-    { label: "Bots de Discord", value: "Vários" },
-    { label: "Tempo de resposta", value: "<1h" },
-    { label: "Satisfação", value: "100%" },
-  ];
-
   return (
-    <section id="numeros" className="py-24 px-6 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-          {proofs.map((proof, i) => (
-            <motion.div
-              key={proof.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="text-center"
-            >
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <Check className="w-5 h-5 text-primary" />
-                <p className="text-3xl md:text-4xl font-bold text-foreground">
-                  {proof.value}
-                </p>
-              </div>
-              <p className="text-sm text-muted-foreground">{proof.label}</p>
-            </motion.div>
+    <section
+      id="numeros"
+      aria-label="Resumo técnico e atendimento"
+      className="scroll-mt-20 border-y border-[#DDD8CE] bg-[#F8F7F4]"
+    >
+      <div className="max-w-5xl mx-auto px-6">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DDD8CE] border-x border-[#DDD8CE]">
+          {PROOFS.map((proof) => (
+            <div key={proof.label} className="bg-[#F8F7F4] px-5 py-6">
+              <dt className="font-mono text-xs text-[#57534E] mb-1.5">
+                {proof.label}
+              </dt>
+              <dd className="font-serif text-2xl sm:text-[1.65rem] leading-tight text-[#141413] tabular-nums">
+                {proof.value}
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

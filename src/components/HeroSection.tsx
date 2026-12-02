@@ -1,125 +1,153 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ChevronDown, MessageCircle } from "lucide-react";
-import { useRef } from "react";
-import heroBg from "@/assets/hero-bg.jpg";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { SITE, STACK, getWhatsAppUrl } from "@/lib/site";
+
+interface TechnicalLinkRow {
+  label: string;
+  href: string;
+  external?: boolean;
+}
 
 const HeroSection = () => {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95]);
-
-  const whatsappLink =
-    "https://wa.me/5514998671049?text=Ol%C3%A1%20Enzzo%2C%20gostaria%20de%20um%20or%C3%A7amento!";
+  const technicalLinks: TechnicalLinkRow[] = [
+    SITE.links.github
+      ? {
+          label: "GitHub",
+          href: SITE.links.github,
+          external: true,
+        }
+      : null,
+    SITE.links.linkedin
+      ? {
+          label: "LinkedIn",
+          href: SITE.links.linkedin,
+          external: true,
+        }
+      : null,
+    SITE.links.resumePdf
+      ? {
+          label: "Currículo",
+          href: SITE.links.resumePdf,
+          external: true,
+        }
+      : null,
+    SITE.links.email
+      ? {
+          label: "E-mail",
+          href: `mailto:${SITE.links.email}`,
+        }
+      : null,
+  ].filter(Boolean) as TechnicalLinkRow[];
 
   return (
     <section
-      ref={ref}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      aria-labelledby="hero-heading"
+      className="py-14 sm:py-20 md:py-24 px-6"
     >
-      {/* Parallax background */}
-      <motion.div
-        className="absolute inset-0 bg-cover bg-center opacity-20"
-        style={{ backgroundImage: `url(${heroBg})`, y: bgY }}
-      />
-
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(0_80%_55%_/_0.08)_0%,_transparent_70%)]" />
-
-      {/* Floating orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/5 blur-[120px] animate-[float_8s_ease-in-out_infinite]" />
-      <div className="absolute bottom-1/3 right-1/4 w-64 h-64 rounded-full bg-primary/3 blur-[100px] animate-[float_10s_ease-in-out_infinite_1s]" />
-
-      <motion.div
-        style={{ opacity, scale }}
-        className="relative z-10 text-center px-6 max-w-5xl mx-auto"
-      >
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="lg:col-span-7"
         >
-          <motion.p
-            initial={{ opacity: 0, letterSpacing: "0.1em" }}
-            animate={{ opacity: 1, letterSpacing: "0.4em" }}
-            transition={{ duration: 1.2, delay: 0.2 }}
-            className="font-mono text-xs uppercase text-primary/80 mb-8"
-          >
-            Solução Digital
-          </motion.p>
+          <p className="font-mono text-xs text-[#57534E] mb-5">
+            {SITE.name} · {SITE.role}
+          </p>
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-8 leading-[0.9] tracking-tight">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="block text-foreground"
-            >
-              Seu negócio ainda
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="block text-gradient glow-text"
-            >
-              não tem site?
-            </motion.span>
+          <h1
+            id="hero-heading"
+            className="font-serif text-[2.5rem] sm:text-[3.5rem] md:text-[4rem] leading-[1.03] tracking-[-0.02em] text-[#141413] mb-6"
+          >
+            Sites e sistemas web{" "}
+            <em className="italic text-[#9A3412]">sob medida</em> para colocar
+            seu negócio no ar.
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 1 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-14 leading-relaxed font-light"
-          >
-            Você está perdendo clientes agora. Transformo suas ideias em presença digital com sites, bots e soluções sob medida que geram resultados reais.
-          </motion.p>
+          <p className="text-base sm:text-lg leading-relaxed text-[#57534E] max-w-[65ch] mb-8">
+            Desenvolvo aplicações web, apps mobile e bots para Discord usando
+            Next.js, React, React Native, Node.js e Supabase. Atendimento direto
+            comigo — do levantamento inicial até a entrega em produção.
+          </p>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-sm bg-[#9A3412] text-[#F8F7F4] text-sm font-medium hover:bg-[#7C2D12] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              Solicitar orçamento
+            </a>
+
+            <a
+              href="#projetos"
+              className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-sm border border-[#DDD8CE] bg-transparent text-[#141413] text-sm font-medium hover:bg-[#EFECE6] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+            >
+              Ver projetos em produção
+              <ArrowRight
+                className="w-4 h-4 text-[#57534E] transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        <motion.aside
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          transition={{ duration: 0.22, ease: "easeOut" }}
+          aria-label="Stack técnica e perfis"
+          className="lg:col-span-5 border border-[#DDD8CE] bg-[#EFECE6] p-6"
         >
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base hover:brightness-110 transition-all glow-border overflow-hidden"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              <MessageCircle className="w-5 h-5" />
-              Quero meu site agora
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          </a>
-          <a
-            href="#como-funciona"
-            className="inline-flex items-center justify-center px-8 py-4 rounded-full glass text-foreground font-medium text-base hover:bg-secondary/50 transition-all"
-          >
-            Como funciona
-          </a>
-        </motion.div>
-      </motion.div>
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#57534E] mb-4">
+            Stack utilizada
+          </p>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
-      >
-        <a href="#numeros">
-          <ChevronDown className="w-5 h-5 text-muted-foreground animate-bounce" />
-        </a>
-      </motion.div>
+          <ul className="flex flex-wrap gap-2 mb-6" aria-label="Tecnologias">
+            {STACK.map((tech) => (
+              <li
+                key={tech}
+                className="font-mono text-xs px-2.5 py-1 bg-[#F8F7F4] border border-[#DDD8CE] text-[#141413]"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div className="border-t border-[#DDD8CE] pt-4">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#57534E] mb-3">
+              Links técnicos
+            </p>
+            <dl className="divide-y divide-[#DDD8CE]">
+              {technicalLinks.map((item) => (
+                <div
+                  key={item.label}
+                  className="py-2.5 flex items-center justify-between gap-4 text-xs"
+                >
+                  <dt className="text-[#57534E] font-medium shrink-0">
+                    {item.label}
+                  </dt>
+                  <dd className="text-right min-w-0 truncate">
+                    <a
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      className="inline-flex items-center gap-1 font-mono text-[#9A3412] hover:text-[#7C2D12] underline underline-offset-4 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EFECE6]"
+                    >
+                      Acessar
+                      {item.external && (
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </motion.aside>
+      </div>
     </section>
   );
 };

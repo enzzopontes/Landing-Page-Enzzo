@@ -1,84 +1,125 @@
-import { motion } from "framer-motion";
-import { Phone, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { SITE, getWhatsAppUrl } from "@/lib/site";
 
 const ContactSection = () => {
-  const whatsappLink =
-    "https://wa.me/5514998671049?text=Ol%C3%A1%20Enzzo%2C%20gostaria%20de%20um%20or%C3%A7amento!";
+  const filledOptionalChannels = [
+    SITE.links.email
+      ? {
+          label: "E-mail",
+          value: SITE.links.email,
+          href: `mailto:${SITE.links.email}`,
+          external: false,
+        }
+      : null,
+    SITE.links.github
+      ? {
+          label: "GitHub",
+          value: SITE.links.github,
+          href: SITE.links.github,
+          external: true,
+        }
+      : null,
+    SITE.links.linkedin
+      ? {
+          label: "LinkedIn",
+          value: SITE.links.linkedin,
+          href: SITE.links.linkedin,
+          external: true,
+        }
+      : null,
+    SITE.links.resumePdf
+      ? {
+          label: "Currículo (PDF)",
+          value: "Abrir documento",
+          href: SITE.links.resumePdf,
+          external: true,
+        }
+      : null,
+  ].filter(Boolean) as Array<{
+    label: string;
+    value: string;
+    href: string;
+    external: boolean;
+  }>;
 
   return (
-    <section id="contato" className="py-32 px-6 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="font-mono text-xs tracking-[0.4em] uppercase text-primary/70 mb-4">
-            contato
-          </p>
-          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6 tracking-tight">
-            Vamos <span className="text-gradient">conversar?</span>
+    <section
+      id="contato"
+      aria-labelledby="contato-heading"
+      className="scroll-mt-20 py-16 md:py-24 px-6 border-t border-[#DDD8CE]"
+    >
+      <div className="max-w-5xl mx-auto">
+        <div className="mb-10">
+          <h2
+            id="contato-heading"
+            className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-[#141413] mb-4"
+          >
+            Contato
           </h2>
-          <p className="text-muted-foreground text-base mb-16 max-w-md mx-auto leading-relaxed">
-            Entre em contato e solicite seu orçamento. Respondo rápido!
+          <p className="text-base text-[#57534E] max-w-[65ch] leading-relaxed">
+            Canais diretos para orçamentos e contato profissional.
           </p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 gap-4 mb-14">
-          <motion.a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center gap-4 p-6 rounded-2xl glass-subtle shine hover:border-primary/20 transition-all duration-500 group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-              <MessageCircle className="w-5 h-5 text-primary" />
-            </div>
-            <div className="text-left">
-              <p className="text-xs text-muted-foreground uppercase tracking-wider">WhatsApp</p>
-              <p className="text-foreground font-medium">(14) 99867-1049</p>
-            </div>
-          </motion.a>
-
-          <motion.a
-            href="tel:+5514998671049"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="flex items-center gap-4 p-6 rounded-2xl glass-subtle shine hover:border-primary/20 transition-all duration-500 group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-              <Phone className="w-5 h-5 text-primary" />
-            </div>
-            <div className="text-left">
-              <p className="text-xs text-muted-foreground uppercase tracking-wider">Telefone</p>
-              <p className="text-foreground font-medium">(14) 99867-1049</p>
-            </div>
-          </motion.a>
         </div>
 
-        <motion.a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="group relative inline-flex items-center justify-center gap-3 px-10 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base hover:brightness-110 transition-all glow-border overflow-hidden"
-        >
-          <span className="relative z-10 flex items-center gap-3">
-            <MessageCircle className="w-5 h-5" />
-            Chamar no WhatsApp
-          </span>
-          <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        </motion.a>
+        <ul className="border-t border-[#DDD8CE] divide-y divide-[#DDD8CE] max-w-2xl">
+          <li>
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group py-5 flex items-center justify-between gap-4 min-h-[56px] text-[#141413] hover:text-[#9A3412] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+            >
+              <span className="flex items-center gap-3 text-sm font-medium">
+                <MessageCircle
+                  className="w-4 h-4 text-[#9A3412] shrink-0"
+                  aria-hidden="true"
+                />
+                WhatsApp
+              </span>
+              <span className="flex items-center gap-2 font-mono text-sm tabular-nums text-[#57534E] group-hover:text-[#9A3412] transition-colors duration-150 ease-out">
+                {SITE.phoneDisplay}
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href={SITE.phoneHref}
+              className="group py-5 flex items-center justify-between gap-4 min-h-[56px] text-[#141413] hover:text-[#9A3412] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+            >
+              <span className="flex items-center gap-3 text-sm font-medium">
+                <Phone
+                  className="w-4 h-4 text-[#9A3412] shrink-0"
+                  aria-hidden="true"
+                />
+                Telefone
+              </span>
+              <span className="font-mono text-sm tabular-nums text-[#57534E] group-hover:text-[#9A3412] transition-colors duration-150 ease-out">
+                {SITE.phoneDisplay}
+              </span>
+            </a>
+          </li>
+
+          {filledOptionalChannels.map((channel) => (
+            <li key={channel.label}>
+              <a
+                href={channel.href}
+                target={channel.external ? "_blank" : undefined}
+                rel={channel.external ? "noopener noreferrer" : undefined}
+                className="group py-5 flex items-center justify-between gap-4 min-h-[56px] text-[#141413] hover:text-[#9A3412] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+              >
+                <span className="text-sm font-medium">{channel.label}</span>
+                <span className="flex items-center gap-2 font-mono text-xs text-[#57534E] group-hover:text-[#9A3412] truncate">
+                  {channel.value}
+                  {channel.external && (
+                    <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  )}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

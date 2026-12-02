@@ -1,95 +1,35 @@
-import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { TESTIMONIAL } from "@/lib/site";
 
 const TestimonialsSection = () => {
-  const testimonials = [
-    {
-      name: "Maraysis Pontes",
-      role: "Proprietária - BataTop",
-      content:
-        "O Enzzo entregou um site incrível para a Batata Top! Superou minhas expectativas e me ajudou a organizar as vendas e gerenciar os pedidos online. Recomendo muito!",
-      rating: 5,
-    },
-  ];
-
   return (
-    <section id="depoimentos" className="py-32 px-6 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+    <section
+      id="depoimentos"
+      aria-labelledby="depoimentos-heading"
+      className="scroll-mt-20 py-16 md:py-24 px-6 border-t border-[#DDD8CE]"
+    >
+      <div className="max-w-5xl mx-auto">
+        <h2
+          id="depoimentos-heading"
+          className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-[#141413] mb-10"
         >
-          <p className="font-mono text-xs tracking-[0.4em] uppercase text-primary/70 mb-4">
-            Depoimentos
-          </p>
-          <h2 className="text-4xl md:text-6xl font-bold text-foreground tracking-tight">
-            O que meus <span className="text-gradient">clientes</span> dizem
-          </h2>
-        </motion.div>
+          Depoimento
+        </h2>
 
-        <div className="grid md:grid-cols-1 gap-8 max-w-3xl mx-auto">
-          {testimonials.map((testimonial, i) => (
-            <motion.div
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="relative p-8 rounded-2xl glass-subtle shine hover:border-primary/20 transition-all duration-500"
-            >
-              <div className="relative z-10">
-                {/* Stars */}
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: testimonial.rating }).map((_, j) => (
-                    <Star
-                      key={j}
-                      className="w-5 h-5 fill-primary text-primary"
-                    />
-                  ))}
-                </div>
-
-                <p className="text-lg text-foreground mb-6 leading-relaxed">
-                  "{testimonial.content}"
-                </p>
-
-                <div>
-                  <p className="font-semibold text-foreground">
-                    {testimonial.name}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {testimonial.role}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="text-center mt-16"
-        >
-          <p className="text-muted-foreground text-lg mb-6">
-            Quer ser o próximo cliente de sucesso?
-          </p>
-          <a
-            href="https://wa.me/5514998671049?text=Ol%C3%A1%20Enzzo%2C%20gostaria%20de%20um%20or%C3%A7amento!"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center justify-center px-10 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base hover:brightness-110 transition-all glow-border overflow-hidden"
-          >
-            <span className="relative z-10">Solicitar Orçamento</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          </a>
-        </motion.div>
+        <figure className="max-w-3xl">
+          <blockquote className="border-l-2 border-[#9A3412] pl-6 sm:pl-8 py-1">
+            <p className="font-serif text-2xl sm:text-[2rem] leading-[1.3] text-[#141413]">
+              “{TESTIMONIAL.quote}”
+            </p>
+          </blockquote>
+          <figcaption className="mt-5 pl-6 sm:pl-8 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+            <span className="text-sm font-medium text-[#141413]">
+              {TESTIMONIAL.author}
+            </span>
+            <span className="font-mono text-xs text-[#57534E]">
+              {TESTIMONIAL.role}
+            </span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

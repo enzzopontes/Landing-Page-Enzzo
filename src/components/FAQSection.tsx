@@ -1,108 +1,57 @@
-import { motion } from "framer-motion";
 import {
   Accordion,
+  AccordionContent,
   AccordionItem,
   AccordionTrigger,
-  AccordionContent,
 } from "@/components/ui/accordion";
+import { FAQS, getWhatsAppUrl } from "@/lib/site";
 
 const FAQSection = () => {
-  const faqs = [
-    {
-      question: "Quanto custa um site/projeto?",
-      answer:
-        "Os valores variam conforme a complexidade do projeto. Para um orçamento personalizado, entre em contato comigo no WhatsApp. Faço uma análise das suas necessidades e apresento uma proposta sem compromisso.",
-    },
-    {
-      question: "Quanto tempo leva para o projeto ficar pronto?",
-      answer:
-        "O prazo depende do escopo e complexidade. Projetos simples podem levar algumas semanas, enquanto sistemas mais complexos levam mais tempo. Sempre trabalho com agilidade para entregar resultados o mais rápido possível sem comprometer a qualidade.",
-    },
-    {
-      question: "Posso pagar parcelado?",
-      answer:
-        "Sim! Oferecemos opções de parcelamento para facilitar seu investimento. Conversamos sobre as melhores formas de pagamento durante o orçamento.",
-    },
-    {
-      question: "Você atende fora da sua cidade?",
-      answer:
-        "Sim, atendo clientes de todo o Brasil de forma 100% online. Não importa onde você está, posso ajudar a transformar sua ideia em realidade digital.",
-    },
-    {
-      question: "Vocês oferecem suporte após a entrega?",
-      answer:
-        "Claro! Oferecemos suporte e manutenção após a entrega do projeto. Podemos discutir as opções de suporte durante o orçamento.",
-    },
-    {
-      question: "Como é o processo de comunicação?",
-      answer:
-        "Comunicamos principalmente via WhatsApp e email. Você terá acesso direto para tirar dúvidas, acompanhar o progresso e solicitar ajustes durante o desenvolvimento.",
-    },
-  ];
-
   return (
-    <section id="faq" className="py-32 px-6 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-
-      <div className="max-w-3xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
-        >
-          <p className="font-mono text-xs tracking-[0.4em] uppercase text-primary/70 mb-4">
-            Dúvidas
-          </p>
-          <h2 className="text-4xl md:text-6xl font-bold text-foreground tracking-tight">
-            Perguntas <span className="text-gradient">frequentes</span>
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="scroll-mt-20 py-16 md:py-24 px-6 border-t border-[#DDD8CE]"
+    >
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-4">
+          <h2
+            id="faq-heading"
+            className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-[#141413] mb-4"
+          >
+            Perguntas frequentes
           </h2>
-        </motion.div>
+          <p className="text-base text-[#57534E] max-w-[35ch] leading-relaxed mb-6">
+            Dúvidas comuns sobre valores, prazos e como conduzo cada projeto.
+          </p>
+          <a
+            href={getWhatsAppUrl("Olá Enzzo, tenho uma dúvida!")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center min-h-[44px] text-sm font-medium text-[#9A3412] hover:text-[#7C2D12] underline underline-offset-4 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+          >
+            Me chamar no WhatsApp
+          </a>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="rounded-2xl glass-subtle p-8"
-        >
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, i) => (
-              <AccordionItem key={i} value={`item-${i}`}>
-                <AccordionTrigger className="text-left hover:text-primary transition-colors">
-                  <span className="text-lg font-semibold text-foreground">
-                    {faq.question}
-                  </span>
+        <div className="lg:col-span-8">
+          <Accordion type="single" collapsible className="border-t border-[#DDD8CE]">
+            {FAQS.map((faq, i) => (
+              <AccordionItem
+                key={faq.question}
+                value={`item-${i}`}
+                className="border-b border-[#DDD8CE]"
+              >
+                <AccordionTrigger className="py-5 text-left text-base sm:text-lg font-medium text-[#141413] hover:text-[#9A3412] hover:no-underline transition-colors duration-150 ease-out min-h-[44px] gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]">
+                  <span>{faq.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
+                <AccordionContent className="pb-6 pt-0 text-sm sm:text-base leading-relaxed text-[#57534E] max-w-[65ch]">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="text-center mt-16"
-        >
-          <p className="text-muted-foreground text-lg mb-6">
-            Ainda tem dúvidas? Vamos conversar!
-          </p>
-          <a
-            href="https://wa.me/5514998671049?text=Ol%C3%A1%20Enzzo%2C%20tenho%20uma%20d%C3%BAvida!"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center justify-center px-10 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base hover:brightness-110 transition-all glow-border overflow-hidden"
-          >
-            <span className="relative z-10">Me chama no WhatsApp</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

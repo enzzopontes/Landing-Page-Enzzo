@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { getWhatsAppUrl } from "@/lib/site";
 
 const FloatingWhatsAppButton = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -10,38 +11,29 @@ const FloatingWhatsAppButton = () => {
       setIsVisible(window.scrollY > 300);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const whatsappLink =
-    "https://wa.me/5514998671049?text=Ol%C3%A1%20Enzzo%2C%20gostaria%20de%20um%20or%C3%A7amento!";
-
   return (
-    <motion.a
-      href={whatsappLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      initial={{ opacity: 0, scale: 0 }}
-      animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
-      transition={{ duration: 0.3 }}
-      className="fixed bottom-8 right-8 z-40 group"
-    >
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="relative w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow glow-border"
-      >
-        <MessageCircle className="w-6 h-6" />
-        
-        {/* Pulse animation */}
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute inset-0 rounded-full bg-primary/20"
-        />
-      </motion.div>
-    </motion.a>
+    <AnimatePresence>
+      {isVisible && (
+        <motion.a
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir conversa no WhatsApp com Enzzo Pontes Baraldo"
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.94 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#9A3412] text-[#F8F7F4] flex items-center justify-center shadow-sm hover:bg-[#7C2D12] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+        >
+          <MessageCircle className="w-5 h-5" aria-hidden="true" />
+        </motion.a>
+      )}
+    </AnimatePresence>
   );
 };
 

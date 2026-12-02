@@ -1,105 +1,109 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MessageCircle } from "lucide-react";
-
-const links = [
-  { label: "Serviços", href: "#servicos" },
-  { label: "Como funciona", href: "#como-funciona" },
-  { label: "FAQ", href: "#faq" },
-];
+import { useEffect, useState } from "react";
+import { Menu, MessageCircle, X } from "lucide-react";
+import { NAV_LINKS, SITE, getWhatsAppUrl } from "@/lib/site";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
-  const whatsappLink =
-    "https://wa.me/5514998671049?text=Ol%C3%A1%20Enzzo%2C%20gostaria%20de%20um%20or%C3%A7amento!";
+  const whatsappHref = getWhatsAppUrl();
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass shadow-lg shadow-background/50" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" className="font-bold text-lg text-foreground tracking-tight">
-          enzzo<span className="text-primary">.</span>dev
+    <header className="sticky top-0 z-40 bg-[#F8F7F4] border-b border-[#DDD8CE]">
+      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <a
+          href="#topo"
+          className="font-mono text-sm font-medium tracking-tight text-[#141413] py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+        >
+          enzzo<span className="text-[#9A3412]">.</span>dev
+          <span className="sr-only"> — {SITE.name}</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
+        <nav
+          aria-label="Navegação principal"
+          className="hidden md:flex items-center gap-7"
+        >
+          {NAV_LINKS.map((link) => (
             <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 relative group"
+              key={link.href}
+              href={link.href}
+              className="text-sm text-[#57534E] hover:text-[#141413] transition-colors duration-150 ease-out py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
             >
-              {l.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300" />
+              {link.label}
             </a>
           ))}
           <a
-            href={whatsappLink}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:brightness-110 transition-all"
+            className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-sm bg-[#9A3412] text-[#F8F7F4] text-sm font-medium hover:bg-[#7C2D12] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
             Orçamento
           </a>
-        </div>
+        </nav>
 
         <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-foreground"
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={
+            open ? "Fechar menu de navegação" : "Abrir menu de navegação"
+          }
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 text-[#141413] hover:text-[#9A3412] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
         >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {open ? (
+            <X className="w-5 h-5" aria-hidden="true" />
+          ) : (
+            <Menu className="w-5 h-5" aria-hidden="true" />
+          )}
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden glass border-t border-border/50 overflow-hidden"
-          >
-            <div className="px-6 py-6 space-y-4">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {l.label}
-                </a>
-              ))}
+      {open && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Navegação móvel"
+          className="md:hidden bg-[#F8F7F4] border-t border-[#DDD8CE]"
+        >
+          <div className="max-w-5xl mx-auto px-6 py-4 flex flex-col divide-y divide-[#DDD8CE]">
+            {NAV_LINKS.map((link) => (
               <a
-                href={whatsappLink}
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="min-h-[44px] flex items-center text-base text-[#141413] hover:text-[#9A3412] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
+              >
+                {link.label}
+              </a>
+            ))}
+            <div className="pt-4 pb-2">
+              <a
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-2 w-full px-5 py-2 rounded-full bg-primary text-primary-foreground font-semibold"
+                className="inline-flex items-center justify-center gap-2 w-full min-h-[44px] px-5 py-2.5 rounded-sm bg-[#9A3412] text-[#F8F7F4] text-sm font-medium hover:bg-[#7C2D12] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4]"
               >
-                <MessageCircle className="w-4 h-4" />
-                Orçamento
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                Solicitar orçamento
               </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 };
 
